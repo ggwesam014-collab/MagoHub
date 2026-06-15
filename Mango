@@ -43,6 +43,7 @@ Title_3.TextSize = 14
 Title_3.Font = Enum.Font.Unknown
 Title_3.TextScaled = false
 Title_3.TextTransparency = 0
+Title_3.Font = Enum.Font.HighwayGothic
 Title_3.TextXAlignment = Enum.TextXAlignment.Center
 Title_3.TextYAlignment = Enum.TextYAlignment.Center
 
@@ -63,6 +64,7 @@ HarvestBtn_4.TextSize = 14
 HarvestBtn_4.Font = Enum.Font.SourceSansBold
 HarvestBtn_4.TextScaled = false
 HarvestBtn_4.TextTransparency = 0
+HarvestBtn_4.Font = Enum.Font.HighwayGothic
 
 -- إنشاء وتجهيز [UICorner]
 local UICorner_5 = Instance.new("UICorner")
@@ -93,6 +95,7 @@ PlotLabel_7.TextSize = 14
 PlotLabel_7.Font = Enum.Font.Unknown
 PlotLabel_7.TextScaled = false
 PlotLabel_7.TextTransparency = 0
+PlotLabel_7.Font = Enum.Font.HighwayGothic
 PlotLabel_7.TextXAlignment = Enum.TextXAlignment.Center
 PlotLabel_7.TextYAlignment = Enum.TextYAlignment.Center
 
@@ -102,10 +105,20 @@ UICorner_8.Name = "UICorner"
 UICorner_8.Parent = PlotLabel_7
 UICorner_8.CornerRadius = UDim.new(0.000000, 4)
 
+-- إنشاء وتجهيز [UIListLayout]
+local UIListLayout_9 = Instance.new("UIListLayout")
+UIListLayout_9.Name = "UIListLayout"
+UIListLayout_9.Parent = MangoHubTestGui_1
+UIListLayout_9.Padding = UDim.new(0.000000, 0)
+UIListLayout_9.FillDirection = Enum.FillDirection.Vertical
+UIListLayout_9.HorizontalAlignment = Enum.HorizontalAlignment.Right
+UIListLayout_9.VerticalAlignment = Enum.VerticalAlignment.Center
+UIListLayout_9.SortOrder = Enum.SortOrder.LayoutOrder
+
 -- إنشاء وتجهيز [LocalScript]
-local LocalScript_9 = Instance.new("LocalScript")
-LocalScript_9.Name = "LocalScript"
-LocalScript_9.Parent = HarvestBtn_4
+local LocalScript_10 = Instance.new("LocalScript")
+LocalScript_10.Name = "LocalScript"
+LocalScript_10.Parent = HarvestBtn_4
 
 -- --- [ أكواد الأزرار المدمجة ] ---
 
@@ -115,13 +128,13 @@ HarvestBtn_4.MouseButton1Click:Connect(function()
     local Workspace = game:GetService("Workspace")
     
     local button = script.Parent
-    -- تأكد أن الـ PlotLabel موجود داخل نفس الزر أو بجانبه، هنا افترضت أنه بجانبه (في نفس الـ Frame أو الـ ScreenGui)
-    local plotLabel = button.Parent:WaitForChild("PlotLabel") 
+    -- هنا السكربت راح يبحث عن الـ PlotLabel داخل الزر أو في الـ Parent حقه بدون ما يسبب خطأ
+    local plotLabel = button:FindFirstChild("PlotLabel") or (button.Parent and button.Parent:FindFirstChild("PlotLabel"))
     
     local localPlayer = Players.LocalPlayer
     local gardensFolder = Workspace:WaitForChild("Gardens")
     
-    -- دالة التحقق من الملكية (ترجع true إذا كان اللاعب هو صاحب البلوت)
+    -- دالة التحقق من الملكية
     local function isPlayerOwner(plot)
     	local ownerAttr = plot:GetAttribute("Owner") or plot:GetAttribute("OwnerUserId")
     	local ownerValue = plot:FindFirstChild("Owner") or plot:FindFirstChild("OwnerUserId")
@@ -139,51 +152,46 @@ HarvestBtn_4.MouseButton1Click:Connect(function()
     	return false
     end
     
-    -- دالة للبحث عن الـ Plot الخاص باللاعب وتحديث الـ TextLabel
-    local function getMyPlot()
+    -- دالة البحث عن الـ Prompts وضغطها بسرعة
+    local function harvestMyPlot(myPlot)
+    	for _, object in ipairs(myPlot:GetDescendants()) do
+    		if object:IsA("ProximityPrompt") and object.Name == "HarvestPrompt" then
+    			-- ضغط سريع جداً
+    			object:InputHoldBegin()
+    			object:InputHoldEnd()
+    			task.wait() 
+    		end
+    	end
+    end
+    
+    -- الدالة الأساسية عند الضغط على الزر
+    local function onButtonClicked()
+    	local playerPlot = nil
+    
+    	-- 1. كشف الـ Plot
     	for i = 1, 8 do
     		local plotName = "Plot" .. i
     		local plot = gardensFolder:FindFirstChild(plotName)
     
     		if plot and isPlayerOwner(plot) then
-    			-- تحديث النص في الـ TextLabel ليبين اسم البلوت حقك
-    			plotLabel.Text = plot.Name
-    			return plot -- إرجاع البلوت لتقديمه للزر
+    			playerPlot = plot
+    			-- 2. تحديث الـ TextLabel إذا كان موجوداً
+    			if plotLabel and plotLabel:IsA("TextLabel") then
+    				plotLabel.Text = "Plot " .. i
+    			end
+    			break 
     		end
     	end
     
-    	plotLabel.Text = "No Plot Owned"
-    	return nil
-    end
-    
-    -- تحديث الـ Label أول ما يشتغل السكربت عشان اللاعب يشوف رقم البلوت حقه فوراً
-    local myPlot = getMyPlot()
-    
-    -- الدالة الأساسية عند الضغط على الزر
-    local function onButtonClicked()
-    	-- إعادة فحص البلوت للتأكد لو تغير صاحب البلوت أو شراه اللاعب توه
-    	myPlot = getMyPlot()
-    
-    	if myPlot then
-    		print("جاري البحث عن HarvestPrompt داخل: " .. myPlot.Name)
-    
-    		-- اللف على جميع العناصر داخل البلوت الخاص باللاعب فقط
-    		for _, descendant in ipairs(myPlot:GetDescendants()) do
-    			-- التأكد إذا كان العنصر عبارة عن ProximityPrompt واسمه HarvestPrompt
-    			if descendant:IsA("ProximityPrompt") and descendant.Name == "HarvestPrompt" then
-    
-    				-- تفعيل البرومبت تلقائياً والانتظار حسب مدته
-    				descendant:InputHoldBegin()
-    				task.wait(descendant.HoldDuration)
-    				descendant:InputHoldEnd()
-    
-    				-- انتظار بسيط جداً قبل الانتقال للبرومبت التالي لضمان عدم حدوث تعليق
-    				task.wait(0.1)
-    			end
-    		end
-    		print("تم الانتهاء من تفعيل جميع البرومبتس في البلوت الخاص بك.")
+    	-- 3. تشغيل الضغط السريع
+    	if playerPlot then
+    		print("تم تحديد البلوت الخاص بك وبدء التجميع السريع...")
+    		harvestMyPlot(playerPlot)
     	else
-    		warn("لم يتم العثور على أي Plot مملوك لك!")
+    		if plotLabel and plotLabel:IsA("TextLabel") then
+    			plotLabel.Text = "No Plot Owned"
+    		end
+    		warn("لم يتم العثور على أي Plot يخصك!")
     	end
     end
     
