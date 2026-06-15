@@ -3,821 +3,187 @@ local Players = game:GetService("Players")
 local Player = Players.LocalPlayer or Players.PlayerAdded:Wait()
 local PlayerGui = Player:WaitForChild("PlayerGui")
 
--- إنشاء وتجهيز [MangoHubGui]
-local MangoHubGui_1 = Instance.new("ScreenGui")
-MangoHubGui_1.Name = "MangoHubGui"
-MangoHubGui_1.Parent = PlayerGui
-MangoHubGui_1.DisplayOrder = 1000
-MangoHubGui_1.Enabled = true
-MangoHubGui_1.ResetOnSpawn = true
-MangoHubGui_1.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+-- إنشاء وتجهيز [MangoHubTestGui]
+local MangoHubTestGui_1 = Instance.new("ScreenGui")
+MangoHubTestGui_1.Name = "MangoHubTestGui"
+MangoHubTestGui_1.Parent = PlayerGui
+MangoHubTestGui_1.DisplayOrder = 1000
+MangoHubTestGui_1.Enabled = true
+MangoHubTestGui_1.ResetOnSpawn = true
+MangoHubTestGui_1.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 
 -- إنشاء وتجهيز [MainFrame]
 local MainFrame_2 = Instance.new("Frame")
 MainFrame_2.Name = "MainFrame"
-MainFrame_2.Parent = MangoHubGui_1
-MainFrame_2.Size = UDim2.new(0.000000, 1115, 0.000000, 518)
-MainFrame_2.Position = UDim2.new(0.000000, 0, 0.000000, 0)
-MainFrame_2.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-MainFrame_2.BackgroundTransparency = 1
+MainFrame_2.Parent = MangoHubTestGui_1
+MainFrame_2.Size = UDim2.new(0.000000, 150, 0.000000, 300)
+MainFrame_2.Position = UDim2.new(0.432287, 0, 0.210425, 0)
+MainFrame_2.BackgroundColor3 = Color3.fromRGB(31, 31, 31)
+MainFrame_2.BackgroundTransparency = 0
 MainFrame_2.BorderSizePixel = 0
 MainFrame_2.BorderColor3 = Color3.fromRGB(0, 0, 0)
 MainFrame_2.AnchorPoint = Vector2.new(0.000000, 0.000000)
 MainFrame_2.Visible = true
 MainFrame_2.ZIndex = 1
 
--- إنشاء وتجهيز [MenuFrame]
-local MenuFrame_3 = Instance.new("Frame")
-MenuFrame_3.Name = "MenuFrame"
-MenuFrame_3.Parent = MainFrame_2
-MenuFrame_3.Size = UDim2.new(0.000000, 500, 0.000000, 300)
-MenuFrame_3.Position = UDim2.new(0.260538, 0, 0.210425, 0)
-MenuFrame_3.BackgroundColor3 = Color3.fromRGB(47, 47, 47)
-MenuFrame_3.BackgroundTransparency = 0
-MenuFrame_3.BorderSizePixel = 0
-MenuFrame_3.BorderColor3 = Color3.fromRGB(0, 0, 0)
-MenuFrame_3.AnchorPoint = Vector2.new(0.000000, 0.000000)
-MenuFrame_3.Visible = true
-MenuFrame_3.ZIndex = 1
-
--- إنشاء وتجهيز [UICorner]
-local UICorner_4 = Instance.new("UICorner")
-UICorner_4.Name = "UICorner"
-UICorner_4.Parent = MenuFrame_3
-UICorner_4.CornerRadius = UDim.new(0.000000, 4)
-
--- إنشاء وتجهيز [UIStroke]
-local UIStroke_5 = Instance.new("UIStroke")
-UIStroke_5.Name = "UIStroke"
-UIStroke_5.Parent = MenuFrame_3
-UIStroke_5.Color = Color3.fromRGB(254, 203, 2)
-UIStroke_5.Thickness = 2
-UIStroke_5.Transparency = 0
-UIStroke_5.ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual
-UIStroke_5.LineJoinMode = Enum.LineJoinMode.Round
-
--- إنشاء وتجهيز [TitleFrame]
-local TitleFrame_6 = Instance.new("Frame")
-TitleFrame_6.Name = "TitleFrame"
-TitleFrame_6.Parent = MenuFrame_3
-TitleFrame_6.Size = UDim2.new(0.000000, 179, 0.000000, 64)
-TitleFrame_6.Position = UDim2.new(0.000000, 0, 0.000000, 0)
-TitleFrame_6.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-TitleFrame_6.BackgroundTransparency = 1
-TitleFrame_6.BorderSizePixel = 0
-TitleFrame_6.BorderColor3 = Color3.fromRGB(0, 0, 0)
-TitleFrame_6.AnchorPoint = Vector2.new(0.000000, 0.000000)
-TitleFrame_6.Visible = true
-TitleFrame_6.ZIndex = 1
-
--- إنشاء وتجهيز [UIStroke]
-local UIStroke_7 = Instance.new("UIStroke")
-UIStroke_7.Name = "UIStroke"
-UIStroke_7.Parent = TitleFrame_6
-UIStroke_7.Color = Color3.fromRGB(254, 203, 2)
-UIStroke_7.Thickness = 2
-UIStroke_7.Transparency = 0
-UIStroke_7.ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual
-UIStroke_7.LineJoinMode = Enum.LineJoinMode.Round
-
 -- إنشاء وتجهيز [Title]
-local Title_8 = Instance.new("TextLabel")
-Title_8.Name = "Title"
-Title_8.Parent = TitleFrame_6
-Title_8.Size = UDim2.new(0.000000, 167, 0.000000, 29)
-Title_8.Position = UDim2.new(0.040760, 0, 0.102500, 0)
-Title_8.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-Title_8.BackgroundTransparency = 1
-Title_8.AnchorPoint = Vector2.new(0.000000, 0.000000)
-Title_8.Visible = true
-Title_8.ZIndex = 1
-Title_8.Text = "Mango Hub - Grow a Garden 2"
-Title_8.TextColor3 = Color3.fromRGB(255, 204, 2)
-Title_8.TextSize = 14
-Title_8.Font = Enum.Font.Unknown
-Title_8.TextScaled = false
-Title_8.TextTransparency = 0
-Title_8.TextXAlignment = Enum.TextXAlignment.Center
-Title_8.TextYAlignment = Enum.TextYAlignment.Center
-
--- إنشاء وتجهيز [Title2]
-local Title2_9 = Instance.new("TextLabel")
-Title2_9.Name = "Title2"
-Title2_9.Parent = TitleFrame_6
-Title2_9.Size = UDim2.new(0.000000, 90, 0.000000, 25)
-Title2_9.Position = UDim2.new(0.250425, 0, 0.554167, 0)
-Title2_9.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-Title2_9.BackgroundTransparency = 1
-Title2_9.AnchorPoint = Vector2.new(0.000000, 0.000000)
-Title2_9.Visible = true
-Title2_9.ZIndex = 1
-Title2_9.Text = "{Test Edition}"
-Title2_9.TextColor3 = Color3.fromRGB(255, 204, 2)
-Title2_9.TextSize = 14
-Title2_9.Font = Enum.Font.Unknown
-Title2_9.TextScaled = false
-Title2_9.TextTransparency = 0
-Title2_9.TextXAlignment = Enum.TextXAlignment.Center
-Title2_9.TextYAlignment = Enum.TextYAlignment.Center
+local Title_3 = Instance.new("TextLabel")
+Title_3.Name = "Title"
+Title_3.Parent = MainFrame_2
+Title_3.Size = UDim2.new(0.000000, 150, 0.000000, 50)
+Title_3.Position = UDim2.new(0.000000, 0, 0.000000, 0)
+Title_3.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Title_3.BackgroundTransparency = 1
+Title_3.AnchorPoint = Vector2.new(0.000000, 0.000000)
+Title_3.Visible = true
+Title_3.ZIndex = 1
+Title_3.Text = "Mango Hub Test"
+Title_3.TextColor3 = Color3.fromRGB(255, 255, 255)
+Title_3.TextSize = 14
+Title_3.Font = Enum.Font.Unknown
+Title_3.TextScaled = false
+Title_3.TextTransparency = 0
+Title_3.TextXAlignment = Enum.TextXAlignment.Center
+Title_3.TextYAlignment = Enum.TextYAlignment.Center
 
 -- إنشاء وتجهيز [HarvestBtn]
-local HarvestBtn_10 = Instance.new("TextButton")
-HarvestBtn_10.Name = "HarvestBtn"
-HarvestBtn_10.Parent = MenuFrame_3
-HarvestBtn_10.Size = UDim2.new(0.000000, 305, 0.000000, 23)
-HarvestBtn_10.Position = UDim2.new(0.376000, 0, 0.163333, 0)
-HarvestBtn_10.BackgroundColor3 = Color3.fromRGB(76, 76, 76)
-HarvestBtn_10.BackgroundTransparency = 0
-HarvestBtn_10.AnchorPoint = Vector2.new(0.000000, 0.000000)
-HarvestBtn_10.Visible = true
-HarvestBtn_10.ZIndex = 1
-HarvestBtn_10.Text = "Auto Harvest"
-HarvestBtn_10.TextColor3 = Color3.fromRGB(255, 255, 255)
-HarvestBtn_10.TextSize = 14
-HarvestBtn_10.Font = Enum.Font.Unknown
-HarvestBtn_10.TextScaled = false
-HarvestBtn_10.TextTransparency = 0
+local HarvestBtn_4 = Instance.new("TextButton")
+HarvestBtn_4.Name = "HarvestBtn"
+HarvestBtn_4.Parent = MainFrame_2
+HarvestBtn_4.Size = UDim2.new(0.000000, 123, 0.000000, 39)
+HarvestBtn_4.Position = UDim2.new(0.086667, 0, 0.166667, 0)
+HarvestBtn_4.BackgroundColor3 = Color3.fromRGB(24, 24, 24)
+HarvestBtn_4.BackgroundTransparency = 0
+HarvestBtn_4.AnchorPoint = Vector2.new(0.000000, 0.000000)
+HarvestBtn_4.Visible = true
+HarvestBtn_4.ZIndex = 1
+HarvestBtn_4.Text = "Auto Harvest"
+HarvestBtn_4.TextColor3 = Color3.fromRGB(255, 255, 255)
+HarvestBtn_4.TextSize = 14
+HarvestBtn_4.Font = Enum.Font.SourceSansBold
+HarvestBtn_4.TextScaled = false
+HarvestBtn_4.TextTransparency = 0
 
 -- إنشاء وتجهيز [UICorner]
-local UICorner_11 = Instance.new("UICorner")
-UICorner_11.Name = "UICorner"
-UICorner_11.Parent = HarvestBtn_10
-UICorner_11.CornerRadius = UDim.new(0.000000, 4)
-
--- إنشاء وتجهيز [UIStroke]
-local UIStroke_12 = Instance.new("UIStroke")
-UIStroke_12.Name = "UIStroke"
-UIStroke_12.Parent = HarvestBtn_10
-UIStroke_12.Color = Color3.fromRGB(254, 203, 2)
-UIStroke_12.Thickness = 2
-UIStroke_12.Transparency = 0
-UIStroke_12.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-UIStroke_12.LineJoinMode = Enum.LineJoinMode.Round
-
--- إنشاء وتجهيز [TextLabel]
-local TextLabel_13 = Instance.new("TextLabel")
-TextLabel_13.Name = "TextLabel"
-TextLabel_13.Parent = HarvestBtn_10
-TextLabel_13.Size = UDim2.new(0.000000, 84, 0.000000, 23)
-TextLabel_13.Position = UDim2.new(0.724590, 0, 0.000000, 0)
-TextLabel_13.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-TextLabel_13.BackgroundTransparency = 1
-TextLabel_13.AnchorPoint = Vector2.new(0.000000, 0.000000)
-TextLabel_13.Visible = true
-TextLabel_13.ZIndex = 1
-TextLabel_13.Text = "off"
-TextLabel_13.TextColor3 = Color3.fromRGB(255, 255, 255)
-TextLabel_13.TextSize = 14
-TextLabel_13.Font = Enum.Font.Unknown
-TextLabel_13.TextScaled = false
-TextLabel_13.TextTransparency = 0
-TextLabel_13.TextXAlignment = Enum.TextXAlignment.Center
-TextLabel_13.TextYAlignment = Enum.TextYAlignment.Center
-
--- إنشاء وتجهيز [UIStroke]
-local UIStroke_14 = Instance.new("UIStroke")
-UIStroke_14.Name = "UIStroke"
-UIStroke_14.Parent = TextLabel_13
-UIStroke_14.Color = Color3.fromRGB(254, 203, 2)
-UIStroke_14.Thickness = 2
-UIStroke_14.Transparency = 0
-UIStroke_14.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-UIStroke_14.LineJoinMode = Enum.LineJoinMode.Round
-
--- إنشاء وتجهيز [SellBtn]
-local SellBtn_15 = Instance.new("TextButton")
-SellBtn_15.Name = "SellBtn"
-SellBtn_15.Parent = MenuFrame_3
-SellBtn_15.Size = UDim2.new(0.000000, 305, 0.000000, 23)
-SellBtn_15.Position = UDim2.new(0.376000, 0, 0.280000, 0)
-SellBtn_15.BackgroundColor3 = Color3.fromRGB(76, 76, 76)
-SellBtn_15.BackgroundTransparency = 0
-SellBtn_15.AnchorPoint = Vector2.new(0.000000, 0.000000)
-SellBtn_15.Visible = true
-SellBtn_15.ZIndex = 1
-SellBtn_15.Text = "Auto Sell"
-SellBtn_15.TextColor3 = Color3.fromRGB(255, 255, 255)
-SellBtn_15.TextSize = 14
-SellBtn_15.Font = Enum.Font.Unknown
-SellBtn_15.TextScaled = false
-SellBtn_15.TextTransparency = 0
+local UICorner_5 = Instance.new("UICorner")
+UICorner_5.Name = "UICorner"
+UICorner_5.Parent = HarvestBtn_4
+UICorner_5.CornerRadius = UDim.new(0.000000, 4)
 
 -- إنشاء وتجهيز [UICorner]
-local UICorner_16 = Instance.new("UICorner")
-UICorner_16.Name = "UICorner"
-UICorner_16.Parent = SellBtn_15
-UICorner_16.CornerRadius = UDim.new(0.000000, 4)
+local UICorner_6 = Instance.new("UICorner")
+UICorner_6.Name = "UICorner"
+UICorner_6.Parent = MainFrame_2
+UICorner_6.CornerRadius = UDim.new(0.000000, 4)
 
--- إنشاء وتجهيز [UIStroke]
-local UIStroke_17 = Instance.new("UIStroke")
-UIStroke_17.Name = "UIStroke"
-UIStroke_17.Parent = SellBtn_15
-UIStroke_17.Color = Color3.fromRGB(254, 203, 2)
-UIStroke_17.Thickness = 2
-UIStroke_17.Transparency = 0
-UIStroke_17.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-UIStroke_17.LineJoinMode = Enum.LineJoinMode.Round
-
--- إنشاء وتجهيز [TextLabel]
-local TextLabel_18 = Instance.new("TextLabel")
-TextLabel_18.Name = "TextLabel"
-TextLabel_18.Parent = SellBtn_15
-TextLabel_18.Size = UDim2.new(0.000000, 84, 0.000000, 23)
-TextLabel_18.Position = UDim2.new(0.724590, 0, 0.000000, 0)
-TextLabel_18.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-TextLabel_18.BackgroundTransparency = 1
-TextLabel_18.AnchorPoint = Vector2.new(0.000000, 0.000000)
-TextLabel_18.Visible = true
-TextLabel_18.ZIndex = 1
-TextLabel_18.Text = "off"
-TextLabel_18.TextColor3 = Color3.fromRGB(255, 255, 255)
-TextLabel_18.TextSize = 14
-TextLabel_18.Font = Enum.Font.Unknown
-TextLabel_18.TextScaled = false
-TextLabel_18.TextTransparency = 0
-TextLabel_18.TextXAlignment = Enum.TextXAlignment.Center
-TextLabel_18.TextYAlignment = Enum.TextYAlignment.Center
-
--- إنشاء وتجهيز [UIStroke]
-local UIStroke_19 = Instance.new("UIStroke")
-UIStroke_19.Name = "UIStroke"
-UIStroke_19.Parent = TextLabel_18
-UIStroke_19.Color = Color3.fromRGB(254, 203, 2)
-UIStroke_19.Thickness = 2
-UIStroke_19.Transparency = 0
-UIStroke_19.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-UIStroke_19.LineJoinMode = Enum.LineJoinMode.Round
-
--- إنشاء وتجهيز [AutoFarmTitle]
-local AutoFarmTitle_20 = Instance.new("TextLabel")
-AutoFarmTitle_20.Name = "AutoFarmTitle"
-AutoFarmTitle_20.Parent = MenuFrame_3
-AutoFarmTitle_20.Size = UDim2.new(0.000000, 318, 0.000000, 35)
-AutoFarmTitle_20.Position = UDim2.new(0.364000, 0, 0.000000, 0)
-AutoFarmTitle_20.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-AutoFarmTitle_20.BackgroundTransparency = 1
-AutoFarmTitle_20.AnchorPoint = Vector2.new(0.000000, 0.000000)
-AutoFarmTitle_20.Visible = true
-AutoFarmTitle_20.ZIndex = 1
-AutoFarmTitle_20.Text = "Auto Farm"
-AutoFarmTitle_20.TextColor3 = Color3.fromRGB(255, 255, 255)
-AutoFarmTitle_20.TextSize = 14
-AutoFarmTitle_20.Font = Enum.Font.Unknown
-AutoFarmTitle_20.TextScaled = false
-AutoFarmTitle_20.TextTransparency = 0
-AutoFarmTitle_20.TextXAlignment = Enum.TextXAlignment.Center
-AutoFarmTitle_20.TextYAlignment = Enum.TextYAlignment.Center
-
--- إنشاء وتجهيز [UIStroke]
-local UIStroke_21 = Instance.new("UIStroke")
-UIStroke_21.Name = "UIStroke"
-UIStroke_21.Parent = AutoFarmTitle_20
-UIStroke_21.Color = Color3.fromRGB(254, 203, 2)
-UIStroke_21.Thickness = 2
-UIStroke_21.Transparency = 0
-UIStroke_21.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-UIStroke_21.LineJoinMode = Enum.LineJoinMode.Round
-
--- إنشاء وتجهيز [BuyBtn]
-local BuyBtn_22 = Instance.new("TextButton")
-BuyBtn_22.Name = "BuyBtn"
-BuyBtn_22.Parent = MenuFrame_3
-BuyBtn_22.Size = UDim2.new(0.000000, 305, 0.000000, 23)
-BuyBtn_22.Position = UDim2.new(0.376000, 0, 0.396667, 0)
-BuyBtn_22.BackgroundColor3 = Color3.fromRGB(76, 76, 76)
-BuyBtn_22.BackgroundTransparency = 0
-BuyBtn_22.AnchorPoint = Vector2.new(0.000000, 0.000000)
-BuyBtn_22.Visible = true
-BuyBtn_22.ZIndex = 1
-BuyBtn_22.Text = "Auto Buy"
-BuyBtn_22.TextColor3 = Color3.fromRGB(255, 255, 255)
-BuyBtn_22.TextSize = 14
-BuyBtn_22.Font = Enum.Font.Unknown
-BuyBtn_22.TextScaled = false
-BuyBtn_22.TextTransparency = 0
+-- إنشاء وتجهيز [PlotLabel]
+local PlotLabel_7 = Instance.new("TextLabel")
+PlotLabel_7.Name = "PlotLabel"
+PlotLabel_7.Parent = MainFrame_2
+PlotLabel_7.Size = UDim2.new(0.000000, 123, 0.000000, 39)
+PlotLabel_7.Position = UDim2.new(0.086667, 0, 0.823333, 0)
+PlotLabel_7.BackgroundColor3 = Color3.fromRGB(24, 24, 24)
+PlotLabel_7.BackgroundTransparency = 0
+PlotLabel_7.AnchorPoint = Vector2.new(0.000000, 0.000000)
+PlotLabel_7.Visible = true
+PlotLabel_7.ZIndex = 1
+PlotLabel_7.Text = "???"
+PlotLabel_7.TextColor3 = Color3.fromRGB(255, 255, 255)
+PlotLabel_7.TextSize = 14
+PlotLabel_7.Font = Enum.Font.Unknown
+PlotLabel_7.TextScaled = false
+PlotLabel_7.TextTransparency = 0
+PlotLabel_7.TextXAlignment = Enum.TextXAlignment.Center
+PlotLabel_7.TextYAlignment = Enum.TextYAlignment.Center
 
 -- إنشاء وتجهيز [UICorner]
-local UICorner_23 = Instance.new("UICorner")
-UICorner_23.Name = "UICorner"
-UICorner_23.Parent = BuyBtn_22
-UICorner_23.CornerRadius = UDim.new(0.000000, 4)
-
--- إنشاء وتجهيز [UIStroke]
-local UIStroke_24 = Instance.new("UIStroke")
-UIStroke_24.Name = "UIStroke"
-UIStroke_24.Parent = BuyBtn_22
-UIStroke_24.Color = Color3.fromRGB(254, 203, 2)
-UIStroke_24.Thickness = 2
-UIStroke_24.Transparency = 0
-UIStroke_24.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-UIStroke_24.LineJoinMode = Enum.LineJoinMode.Round
-
--- إنشاء وتجهيز [TextLabel]
-local TextLabel_25 = Instance.new("TextLabel")
-TextLabel_25.Name = "TextLabel"
-TextLabel_25.Parent = BuyBtn_22
-TextLabel_25.Size = UDim2.new(0.000000, 305, 0.000000, 55)
-TextLabel_25.Position = UDim2.new(-0.003279, 0, -0.043478, 0)
-TextLabel_25.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
-TextLabel_25.BackgroundTransparency = 0.4000000059604645
-TextLabel_25.AnchorPoint = Vector2.new(0.000000, 0.000000)
-TextLabel_25.Visible = true
-TextLabel_25.ZIndex = 5
-TextLabel_25.Text = "Coming Soon🔒..."
-TextLabel_25.TextColor3 = Color3.fromRGB(255, 255, 255)
-TextLabel_25.TextSize = 14
-TextLabel_25.Font = Enum.Font.Unknown
-TextLabel_25.TextScaled = false
-TextLabel_25.TextTransparency = 0
-TextLabel_25.TextXAlignment = Enum.TextXAlignment.Center
-TextLabel_25.TextYAlignment = Enum.TextYAlignment.Center
-
--- إنشاء وتجهيز [UIStroke]
-local UIStroke_26 = Instance.new("UIStroke")
-UIStroke_26.Name = "UIStroke"
-UIStroke_26.Parent = TextLabel_25
-UIStroke_26.Color = Color3.fromRGB(254, 203, 2)
-UIStroke_26.Thickness = 2
-UIStroke_26.Transparency = 0
-UIStroke_26.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-UIStroke_26.LineJoinMode = Enum.LineJoinMode.Round
-
--- إنشاء وتجهيز [SeedFrame]
-local SeedFrame_27 = Instance.new("Frame")
-SeedFrame_27.Name = "SeedFrame"
-SeedFrame_27.Parent = BuyBtn_22
-SeedFrame_27.Size = UDim2.new(0.000000, 237, 0.000000, 300)
-SeedFrame_27.Position = UDim2.new(1.052459, 0, -5.173913, 0)
-SeedFrame_27.BackgroundColor3 = Color3.fromRGB(47, 47, 47)
-SeedFrame_27.BackgroundTransparency = 0
-SeedFrame_27.BorderSizePixel = 0
-SeedFrame_27.BorderColor3 = Color3.fromRGB(0, 0, 0)
-SeedFrame_27.AnchorPoint = Vector2.new(0.000000, 0.000000)
-SeedFrame_27.Visible = false
-SeedFrame_27.ZIndex = 1
-
--- إنشاء وتجهيز [UICorner]
-local UICorner_28 = Instance.new("UICorner")
-UICorner_28.Name = "UICorner"
-UICorner_28.Parent = SeedFrame_27
-UICorner_28.CornerRadius = UDim.new(0.000000, 4)
-
--- إنشاء وتجهيز [UIStroke]
-local UIStroke_29 = Instance.new("UIStroke")
-UIStroke_29.Name = "UIStroke"
-UIStroke_29.Parent = SeedFrame_27
-UIStroke_29.Color = Color3.fromRGB(254, 203, 2)
-UIStroke_29.Thickness = 2
-UIStroke_29.Transparency = 0
-UIStroke_29.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-UIStroke_29.LineJoinMode = Enum.LineJoinMode.Round
-
--- إنشاء وتجهيز [AutoFarmTitle]
-local AutoFarmTitle_30 = Instance.new("TextLabel")
-AutoFarmTitle_30.Name = "AutoFarmTitle"
-AutoFarmTitle_30.Parent = SeedFrame_27
-AutoFarmTitle_30.Size = UDim2.new(0.000000, 236, 0.000000, 25)
-AutoFarmTitle_30.Position = UDim2.new(0.000000, 0, 0.000000, 0)
-AutoFarmTitle_30.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-AutoFarmTitle_30.BackgroundTransparency = 1
-AutoFarmTitle_30.AnchorPoint = Vector2.new(0.000000, 0.000000)
-AutoFarmTitle_30.Visible = true
-AutoFarmTitle_30.ZIndex = 1
-AutoFarmTitle_30.Text = "Seeds"
-AutoFarmTitle_30.TextColor3 = Color3.fromRGB(255, 255, 255)
-AutoFarmTitle_30.TextSize = 14
-AutoFarmTitle_30.Font = Enum.Font.Unknown
-AutoFarmTitle_30.TextScaled = false
-AutoFarmTitle_30.TextTransparency = 0
-AutoFarmTitle_30.TextXAlignment = Enum.TextXAlignment.Center
-AutoFarmTitle_30.TextYAlignment = Enum.TextYAlignment.Center
-
--- إنشاء وتجهيز [UIStroke]
-local UIStroke_31 = Instance.new("UIStroke")
-UIStroke_31.Name = "UIStroke"
-UIStroke_31.Parent = AutoFarmTitle_30
-UIStroke_31.Color = Color3.fromRGB(254, 203, 2)
-UIStroke_31.Thickness = 2
-UIStroke_31.Transparency = 0
-UIStroke_31.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-UIStroke_31.LineJoinMode = Enum.LineJoinMode.Round
-
--- إنشاء وتجهيز [SeedBtn]
-local SeedBtn_32 = Instance.new("TextButton")
-SeedBtn_32.Name = "SeedBtn"
-SeedBtn_32.Parent = BuyBtn_22
-SeedBtn_32.Size = UDim2.new(0.000000, 305, 0.000000, 23)
-SeedBtn_32.Position = UDim2.new(-0.001049, 0, 1.396667, 0)
-SeedBtn_32.BackgroundColor3 = Color3.fromRGB(76, 76, 76)
-SeedBtn_32.BackgroundTransparency = 0
-SeedBtn_32.AnchorPoint = Vector2.new(0.000000, 0.000000)
-SeedBtn_32.Visible = true
-SeedBtn_32.ZIndex = 1
-SeedBtn_32.Text = "Select Seeds ..."
-SeedBtn_32.TextColor3 = Color3.fromRGB(255, 255, 255)
-SeedBtn_32.TextSize = 14
-SeedBtn_32.Font = Enum.Font.Unknown
-SeedBtn_32.TextScaled = false
-SeedBtn_32.TextTransparency = 0
-
--- إنشاء وتجهيز [UICorner]
-local UICorner_33 = Instance.new("UICorner")
-UICorner_33.Name = "UICorner"
-UICorner_33.Parent = SeedBtn_32
-UICorner_33.CornerRadius = UDim.new(0.000000, 4)
-
--- إنشاء وتجهيز [UIStroke]
-local UIStroke_34 = Instance.new("UIStroke")
-UIStroke_34.Name = "UIStroke"
-UIStroke_34.Parent = SeedBtn_32
-UIStroke_34.Color = Color3.fromRGB(254, 203, 2)
-UIStroke_34.Thickness = 2
-UIStroke_34.Transparency = 0
-UIStroke_34.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-UIStroke_34.LineJoinMode = Enum.LineJoinMode.Round
-
--- إنشاء وتجهيز [UIListLayout]
-local UIListLayout_35 = Instance.new("UIListLayout")
-UIListLayout_35.Name = "UIListLayout"
-UIListLayout_35.Parent = MainFrame_2
-UIListLayout_35.Padding = UDim.new(0.000000, 0)
-UIListLayout_35.FillDirection = Enum.FillDirection.Vertical
-UIListLayout_35.HorizontalAlignment = Enum.HorizontalAlignment.Center
-UIListLayout_35.VerticalAlignment = Enum.VerticalAlignment.Center
-UIListLayout_35.SortOrder = Enum.SortOrder.LayoutOrder
-
--- إنشاء وتجهيز [UIListLayout]
-local UIListLayout_36 = Instance.new("UIListLayout")
-UIListLayout_36.Name = "UIListLayout"
-UIListLayout_36.Parent = MangoHubGui_1
-UIListLayout_36.Padding = UDim.new(0.000000, 0)
-UIListLayout_36.FillDirection = Enum.FillDirection.Vertical
-UIListLayout_36.HorizontalAlignment = Enum.HorizontalAlignment.Center
-UIListLayout_36.VerticalAlignment = Enum.VerticalAlignment.Center
-UIListLayout_36.SortOrder = Enum.SortOrder.LayoutOrder
-
--- إنشاء وتجهيز [HarvestScript]
-local HarvestScript_37 = Instance.new("LocalScript")
-HarvestScript_37.Name = "HarvestScript"
-HarvestScript_37.Parent = HarvestBtn_10
-
--- إنشاء وتجهيز [ToggleScript]
-local ToggleScript_38 = Instance.new("LocalScript")
-ToggleScript_38.Name = "ToggleScript"
-ToggleScript_38.Parent = HarvestBtn_10
+local UICorner_8 = Instance.new("UICorner")
+UICorner_8.Name = "UICorner"
+UICorner_8.Parent = PlotLabel_7
+UICorner_8.CornerRadius = UDim.new(0.000000, 4)
 
 -- إنشاء وتجهيز [LocalScript]
-local LocalScript_39 = Instance.new("LocalScript")
-LocalScript_39.Name = "LocalScript"
-LocalScript_39.Parent = SellBtn_15
-
--- إنشاء وتجهيز [ToggleScript]
-local ToggleScript_40 = Instance.new("LocalScript")
-ToggleScript_40.Name = "ToggleScript"
-ToggleScript_40.Parent = SellBtn_15
+local LocalScript_9 = Instance.new("LocalScript")
+LocalScript_9.Name = "LocalScript"
+LocalScript_9.Parent = HarvestBtn_4
 
 -- --- [ أكواد الأزرار المدمجة ] ---
 
 -- 📄 الكود المنقول من السكربت القديم داخل [HarvestBtn]:
-HarvestBtn_10.MouseButton1Click:Connect(function()
-    local Players = game:Service("Players")
-    local Workspace = game:Service("Workspace")
+HarvestBtn_4.MouseButton1Click:Connect(function()
+    local Players = game:GetService("Players")
+    local Workspace = game:GetService("Workspace")
     
     local button = script.Parent
-    local localPlayer = Players.LocalPlayer
+    -- تأكد أن الـ PlotLabel موجود داخل نفس الزر أو بجانبه، هنا افترضت أنه بجانبه (في نفس الـ Frame أو الـ ScreenGui)
+    local plotLabel = button.Parent:WaitForChild("PlotLabel") 
     
-    -- إعدادات المسارات (تأكد من مطابقتها للأسماء عندك في الـ Workspace)
+    local localPlayer = Players.LocalPlayer
     local gardensFolder = Workspace:WaitForChild("Gardens")
     
-    -- دالة للتحقق من ملكية الـ Plot
+    -- دالة التحقق من الملكية (ترجع true إذا كان اللاعب هو صاحب البلوت)
     local function isPlayerOwner(plot)
     	local ownerAttr = plot:GetAttribute("Owner") or plot:GetAttribute("OwnerUserId")
     	local ownerValue = plot:FindFirstChild("Owner") or plot:FindFirstChild("OwnerUserId")
     
-    	-- التحقق إذا كانت الملكية مخزنة كـ Attributes
     	if ownerAttr then
     		if tostring(ownerAttr) == localPlayer.Name or tostring(ownerAttr) == tostring(localPlayer.UserId) then
     			return true
     		end
     	end
-    
-    	-- التحقق إذا كانت الملكية مخزنة كـ Object (ValueObject مثل StringValue أو IntValue)
     	if ownerValue then
     		if tostring(ownerValue.Value) == localPlayer.Name or tostring(ownerValue.Value) == tostring(localPlayer.UserId) then
     			return true
     		end
     	end
-    
     	return false
     end
     
-    -- الدالة الأساسية عند الضغط على الزر
-    local function onButtonClicked()
-    	-- اللف على جميع الـ Plots من 1 إلى 8
+    -- دالة للبحث عن الـ Plot الخاص باللاعب وتحديث الـ TextLabel
+    local function getMyPlot()
     	for i = 1, 8 do
     		local plotName = "Plot" .. i
     		local plot = gardensFolder:FindFirstChild(plotName)
     
-    		if plot then
-    			-- 1. التحقق من الملكية
-    			if isPlayerOwner(plot) then
-    				local plantsFolder = plot:FindFirstChild("Plants")
-    
-    				if plantsFolder then
-    					-- 2. اللف على جميع موديلات النباتات العشوائية داخل الفولدر
-    					for _, plantModel in ipairs(plantsFolder:GetChildren()) do
-    						if plantModel:IsA("Model") then
-    
-    							-- البحث عن الـ HarvestPart والـ ProximityPrompt
-    							local harvestPart = plantModel:FindFirstChild("HarvestPart")
-    							if harvestPart then
-    								local prompt = harvestPart:FindFirstChild("HarvestPrompt") or harvestPart:FindFirstChildOfClass("ProximityPrompt")
-    
-    								if prompt then
-    									-- تفعيل البرومبت تلقائيًا
-    									prompt:InputHoldBegin()
-    									task.wait(prompt.HoldDuration) -- الانتظار بحسب مدة الضغط المحددة في البرومبت
-    									prompt:InputHoldEnd()
-    
-    									-- الانتظار جزء بسيط جداً من الثانية لتحديث الـ Workspace ورؤية النتيجة
-    									task.wait(0.1)
-    
-    									-- 3. التحقق إذا الموديل اختفى (مسح من اللعبة) أو لا
-    									if plantModel.Parent == nil then
-    										-- إذا اختفى، ينتقل تلقائيًا للموديل القادم في اللوب
-    										print(plantModel.Name .. " اختفى بنجاح، جاري الانتقال للتالي.")
-    									else
-    										-- إذا ما اختفى، يسحب عليه وينتقل للي بعده
-    										print(plantModel.Name .. " لم يختفِ، تم التخطي.")
-    									end
-    								end
-    							end
-    
-    						end
-    					end
-    				end
-    
-    				-- اختياري: إذا كنت تملك Plot واحد فقط وتبي السكربت يوقف بحث بعد ما يخلص من الـ Plot حقك، فك التعليق عن السطر الي تحت:
-    				-- break 
-    			end
+    		if plot and isPlayerOwner(plot) then
+    			-- تحديث النص في الـ TextLabel ليبين اسم البلوت حقك
+    			plotLabel.Text = plot.Name
+    			return plot -- إرجاع البلوت لتقديمه للزر
     		end
     	end
+    
+    	plotLabel.Text = "No Plot Owned"
+    	return nil
     end
     
-    button.MouseButton1Click:Connect(onButtonClicked)
-end)
-
--- 📄 الكود المنقول من السكربت القديم داخل [HarvestBtn]:
-HarvestBtn_10.MouseButton1Click:Connect(function()
-    local Players = game:GetService("Players")
-    local Workspace = game:GetService("Workspace")
-    
-    local button = script.Parent
-    -- تأكد أن اسم الـ TextLabel داخل الزر مطابق للاسم هنا
-    local textLabel = button:WaitForChild("TextLabel") 
-    
-    local localPlayer = Players.LocalPlayer
-    local gardensFolder = Workspace:WaitForChild("Gardens")
-    
-    -- دالة التحقق من الملكية
-    local function isPlayerOwner(plot)
-    	local ownerAttr = plot:GetAttribute("Owner") or plot:GetAttribute("OwnerUserId")
-    	local ownerValue = plot:FindFirstChild("Owner") or plot:FindFirstChild("OwnerUserId")
-    
-    	if ownerAttr then
-    		if tostring(ownerAttr) == localPlayer.Name or tostring(ownerAttr) == tostring(localPlayer.UserId) then
-    			return true
-    		end
-    	end
-    	if ownerValue then
-    		if tostring(ownerValue.Value) == localPlayer.Name or tostring(ownerValue.Value) == tostring(localPlayer.UserId) then
-    			return true
-    		end
-    	end
-    	return false
-    end
+    -- تحديث الـ Label أول ما يشتغل السكربت عشان اللاعب يشوف رقم البلوت حقه فوراً
+    local myPlot = getMyPlot()
     
     -- الدالة الأساسية عند الضغط على الزر
     local function onButtonClicked()
-    	-- 1. التحقق من النص الحالي داخل الـ TextLabel
-    	if textLabel.Text:lower() == "off" then
-    		textLabel.Text = "on" -- تحويل النص إلى on
+    	-- إعادة فحص البلوت للتأكد لو تغير صاحب البلوت أو شراه اللاعب توه
+    	myPlot = getMyPlot()
     
-    		-- 2. بدء عملية التجميع من الـ Plots
-    		for i = 1, 8 do
-    			local plotName = "Plot" .. i
-    			local plot = gardensFolder:FindFirstChild(plotName)
+    	if myPlot then
+    		print("جاري البحث عن HarvestPrompt داخل: " .. myPlot.Name)
     
-    			if plot and isPlayerOwner(plot) then
-    				local plantsFolder = plot:FindFirstChild("Plants")
-    				if plantsFolder then
-    					for _, plantModel in ipairs(plantsFolder:GetChildren()) do
-    						if plantModel:IsA("Model") then
-    							local harvestPart = plantModel:FindFirstChild("HarvestPart")
-    							if harvestPart then
-    								local prompt = harvestPart:FindFirstChild("HarvestPrompt") or harvestPart:FindFirstChildOfClass("ProximityPrompt")
+    		-- اللف على جميع العناصر داخل البلوت الخاص باللاعب فقط
+    		for _, descendant in ipairs(myPlot:GetDescendants()) do
+    			-- التأكد إذا كان العنصر عبارة عن ProximityPrompt واسمه HarvestPrompt
+    			if descendant:IsA("ProximityPrompt") and descendant.Name == "HarvestPrompt" then
     
-    								if prompt then
-    									-- تفعيل البرومبت والانتظار حتى ينتهي
-    									prompt:InputHoldBegin()
-    									task.wait(prompt.HoldDuration)
-    									prompt:InputHoldEnd()
+    				-- تفعيل البرومبت تلقائياً والانتظار حسب مدته
+    				descendant:InputHoldBegin()
+    				task.wait(descendant.HoldDuration)
+    				descendant:InputHoldEnd()
     
-    									task.wait(0.1) -- انتظار بسيط للتحديث
-    
-    									if plantModel.Parent == nil then
-    										print(plantModel.Name .. " اختفى بنجاح.")
-    									else
-    										print(plantModel.Name .. " لم يختفِ، تم التخطي.")
-    									end
-    								end
-    							end
-    						end
-    					end
-    				end
-    				break -- التوقف بعد إنهاء الـ Plot الخاص باللاعب
+    				-- انتظار بسيط جداً قبل الانتقال للبرومبت التالي لضمان عدم حدوث تعليق
+    				task.wait(0.1)
     			end
     		end
-    
-    		-- بعد ما يخلص السكربت من لف كل النباتات وتجميعها، يرجع الزر تلقائياً لـ off
-    		textLabel.Text = "off"
-    
+    		print("تم الانتهاء من تفعيل جميع البرومبتس في البلوت الخاص بك.")
     	else
-    		-- إذا ضغطت على الزر وهو يشتغل أصلاً عشان تطفيه يدويًا
-    		textLabel.Text = "off"
-    	end
-    end
-    
-    button.MouseButton1Click:Connect(onButtonClicked)
-end)
-
--- 📄 الكود المنقول من السكربت القديم داخل [SellBtn]:
-SellBtn_15.MouseButton1Click:Connect(function()
-    local Players = game:Service("Players")
-    local Workspace = game:Service("Workspace")
-    
-    local button = script.Parent
-    local localPlayer = Players.LocalPlayer
-    
-    -- دالة البحث عن الـ Option_UI المطلوب وضغطه
-    local function clickCorrectOption()
-    	local playerGui = localPlayer:WaitForChild("PlayerGui")
-    	local billboardUI = playerGui:FindFirstChild("billboard_UI")
-    
-    	if billboardUI then
-    		local objects = billboardUI:FindFirstChild("Objects")
-    		if objects then
-    			-- اللف على جميع العناصر داخل Objects للبحث عن الـ Option_UI الصحيح
-    			for _, optionUI in ipairs(objects:GetChildren()) do
-    				if optionUI.Name == "Option_UI" then
-    
-    					-- تتبع المسار: Option_UI -> Frame -> Frame -> TextLabel
-    					local firstFrame = optionUI:FindFirstChildOfClass("Frame")
-    					if firstFrame then
-    						local secondFrame = firstFrame:FindFirstChildOfClass("Frame")
-    						if secondFrame then
-    							local textLabel = secondFrame:FindFirstChildOfClass("TextLabel")
-    
-    							-- التحقق إذا كان النص هو #1
-    							if textLabel and textLabel.Text == "#1" then
-    								-- البحث عن الزر المُراد ضغطه داخل الفريم (سواء كان هو الفريم نفسه كـ ImageButton/TextButton أو زر داخله)
-    								local clickableButton = secondFrame:FindFirstChildOfClass("TextButton") or secondFrame:FindFirstChildOfClass("ImageButton") or secondFrame
-    
-    								if clickableButton and (clickableButton:IsA("TextButton") or clickableButton:IsA("ImageButton")) then
-    									-- ضغط الزر محاكاةً للواقع
-    									clickableButton:SimulateClick() -- أو يمكنك استخدام الفانكشنز الخاصة بك إذا كان له سيتنج معين
-    									print("تم ضغط الخيار #1 بنجاح!")
-    									return true -- تم العثور على الزر وضغطه
-    								end
-    							end
-    						end
-    					end
-    
-    				end
-    			end
-    		end
-    	end
-    	return false -- لم يتم العثور عليه بعد
-    end
-    
-    -- الدالة الأساسية عند ضغط الزر الرئيسي
-    local function onButtonClicked()
-    	-- 1. البحث عن موديل Steven والبرومبت وضغطه
-    	local steven = Workspace:FindFirstChild("Steven")
-    	if steven then
-    		local hrp = steven:FindFirstChild("HumanoidRootPart")
-    		if hrp then
-    			local prompt = hrp:FindFirstChild("ProximityPrompt")
-    
-    			if prompt then
-    				-- تفعيل البرومبت والانتظار حتى ينتهي الأنيميشن حق الضغط
-    				prompt:InputHoldBegin()
-    				task.wait(prompt.HoldDuration)
-    				prompt:InputHoldEnd()
-    
-    				print("تم ضغط برومبت Steven!")
-    
-    				-- انتظار بسيط جداً لظهور الـ UI بعد ضغط البرومبت
-    				task.wait(0.2)
-    
-    				-- 2. تشغيل لوب يضغط على الزر المطلوب كل 0.1 ثانية
-    				-- يمكنك التحكم في عدد المرات أو جعله مستمر، هنا خليته يضغط لمدة 5 ثوانٍ كمثال (50 مرة)
-    				for i = 1, 50 do
-    					clickCorrectOption()
-    					task.wait(0.1) -- الانتظار المطلوب 0.1 ثانية بين كل ضغطة
-    				end
-    			else
-    				warn("لم يتم العثور على ProximityPrompt داخل HumanoidRootPart في Steven")
-    			end
-    		else
-    			warn("لم يتم العثور على HumanoidRootPart داخل Steven")
-    		end
-    	else
-    		warn("لم يتم العثور على موديل Steven في الـ Workspace")
-    	end
-    end
-    
-    button.MouseButton1Click:Connect(onButtonClicked)
-end)
-
--- 📄 الكود المنقول من السكربت القديم داخل [SellBtn]:
-SellBtn_15.MouseButton1Click:Connect(function()
-    local Players = game:GetService("Players")
-    local Workspace = game:GetService("Workspace")
-    
-    local button = script.Parent
-    -- تأكد أن اسم الـ TextLabel داخل الزر مطابق للاسم هنا
-    local textLabel = button:WaitForChild("TextLabel") 
-    
-    local localPlayer = Players.LocalPlayer
-    local gardensFolder = Workspace:WaitForChild("Gardens")
-    
-    -- دالة التحقق من الملكية
-    local function isPlayerOwner(plot)
-    	local ownerAttr = plot:GetAttribute("Owner") or plot:GetAttribute("OwnerUserId")
-    	local ownerValue = plot:FindFirstChild("Owner") or plot:FindFirstChild("OwnerUserId")
-    
-    	if ownerAttr then
-    		if tostring(ownerAttr) == localPlayer.Name or tostring(ownerAttr) == tostring(localPlayer.UserId) then
-    			return true
-    		end
-    	end
-    	if ownerValue then
-    		if tostring(ownerValue.Value) == localPlayer.Name or tostring(ownerValue.Value) == tostring(localPlayer.UserId) then
-    			return true
-    		end
-    	end
-    	return false
-    end
-    
-    -- الدالة الأساسية عند الضغط على الزر
-    local function onButtonClicked()
-    	-- 1. التحقق من النص الحالي داخل الـ TextLabel
-    	if textLabel.Text:lower() == "off" then
-    		textLabel.Text = "on" -- تحويل النص إلى on
-    
-    		-- 2. بدء عملية التجميع من الـ Plots
-    		for i = 1, 8 do
-    			local plotName = "Plot" .. i
-    			local plot = gardensFolder:FindFirstChild(plotName)
-    
-    			if plot and isPlayerOwner(plot) then
-    				local plantsFolder = plot:FindFirstChild("Plants")
-    				if plantsFolder then
-    					for _, plantModel in ipairs(plantsFolder:GetChildren()) do
-    						if plantModel:IsA("Model") then
-    							local harvestPart = plantModel:FindFirstChild("HarvestPart")
-    							if harvestPart then
-    								local prompt = harvestPart:FindFirstChild("HarvestPrompt") or harvestPart:FindFirstChildOfClass("ProximityPrompt")
-    
-    								if prompt then
-    									-- تفعيل البرومبت والانتظار حتى ينتهي
-    									prompt:InputHoldBegin()
-    									task.wait(prompt.HoldDuration)
-    									prompt:InputHoldEnd()
-    
-    									task.wait(0.1) -- انتظار بسيط للتحديث
-    
-    									if plantModel.Parent == nil then
-    										print(plantModel.Name .. " اختفى بنجاح.")
-    									else
-    										print(plantModel.Name .. " لم يختفِ، تم التخطي.")
-    									end
-    								end
-    							end
-    						end
-    					end
-    				end
-    				break -- التوقف بعد إنهاء الـ Plot الخاص باللاعب
-    			end
-    		end
-    
-    		-- بعد ما يخلص السكربت من لف كل النباتات وتجميعها، يرجع الزر تلقائياً لـ off
-    		textLabel.Text = "off"
-    
-    	else
-    		-- إذا ضغطت على الزر وهو يشتغل أصلاً عشان تطفيه يدويًا
-    		textLabel.Text = "off"
+    		warn("لم يتم العثور على أي Plot مملوك لك!")
     	end
     end
     
